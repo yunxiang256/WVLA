@@ -1,0 +1,9 @@
+# Optional heavy dependencies for the SCI route.
+# Install these in a dedicated Linux/CUDA environment when wiring real models.
+torch
+torchvision
+transformers
+accelerate
+peft
+deepspeed
+opencv-python

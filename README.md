@@ -74,9 +74,19 @@ bash scripts/train_vla_with_dream.sh configs/dream_config.yaml
 python scripts/export_sci_matrix.py --config configs/sci_route.yaml
 ```
 
+导出可执行命令计划和本机环境摘要：
+
+```bash
+python scripts/export_sci_command_plan.py --config configs/sci_route.yaml
+python scripts/check_sci_environment.py --config configs/sci_route.yaml --output outputs/sci_env_summary.json
+```
+
 新增的真实后端适配器：
 
 - `vla_policy/real_vla_adapters.py`：OpenVLA-OFT 与 OpenPI/π0 接入边界。
 - `world_model/real_world_model_adapters.py`：IRASim 与 Cosmos Predict2.5 接入边界。
 - `evaluation/real_env_adapters.py`：LIBERO 与 SIMPLER 环境接入边界。
 - `evaluation/openai_vision_evaluator.py`：OpenAI vision trajectory evaluator 接入边界。
+- `experiments/adapter_factory.py`：从 SCI YAML 配置构造真实后端适配器。
+- `experiments/command_plan.py`：生成多 GPU 实验命令计划。
+- `experiments/env_check.py`：检查本地 Python 模块、命令和 GPU 环境。
