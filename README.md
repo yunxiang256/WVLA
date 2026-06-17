@@ -81,12 +81,21 @@ python scripts/export_sci_command_plan.py --config configs/sci_route.yaml
 python scripts/check_sci_environment.py --config configs/sci_route.yaml --output outputs/sci_env_summary.json
 ```
 
+转换真实/导出的演示数据，并汇总 benchmark 结果：
+
+```bash
+python scripts/convert_demos.py --input data/libero_demos.npz --source npz --output data/libero_demos.jsonl
+python scripts/aggregate_results.py --input-dir outputs/sci_logs --output-json outputs/benchmark_summary.json --output-md outputs/benchmark_summary.md
+```
+
 新增的真实后端适配器：
 
 - `vla_policy/real_vla_adapters.py`：OpenVLA-OFT 与 OpenPI/π0 接入边界。
 - `world_model/real_world_model_adapters.py`：IRASim 与 Cosmos Predict2.5 接入边界。
 - `evaluation/real_env_adapters.py`：LIBERO 与 SIMPLER 环境接入边界。
 - `evaluation/openai_vision_evaluator.py`：OpenAI vision trajectory evaluator 接入边界。
+- `experiments/demo_loaders.py`：NPZ/JSONL/LIBERO 演示数据加载和统一转换。
+- `evaluation/result_aggregator.py`：跨 task/seed 的结果聚合和表格导出。
 - `experiments/adapter_factory.py`：从 SCI YAML 配置构造真实后端适配器。
 - `experiments/command_plan.py`：生成多 GPU 实验命令计划。
 - `experiments/env_check.py`：检查本地 Python 模块、命令和 GPU 环境。
