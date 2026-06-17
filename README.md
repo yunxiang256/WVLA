@@ -94,6 +94,14 @@ python scripts/aggregate_results.py --input-dir outputs/sci_logs --output-json o
 python scripts/export_server_training_guide.py --output docs/server_training.md
 ```
 
+在服务器上先 dry-run 完整流水线，确认命令后再按阶段执行：
+
+```bash
+python scripts/run_server_pipeline.py --dry-run
+python scripts/run_server_pipeline.py --dry-run --export-bash outputs/run_wvla_server_pipeline.sh
+python scripts/run_server_pipeline.py --execute --stage check_environment
+```
+
 服务器训练文档见 [docs/server_training.md](C:/Users/yunxiang/Desktop/WVLA0/docs/server_training.md)，OpenVLA-OFT 训练模板见 [configs/openvla_oft_train.yaml](C:/Users/yunxiang/Desktop/WVLA0/configs/openvla_oft_train.yaml)。
 
 新增的真实后端适配器：
@@ -107,3 +115,4 @@ python scripts/export_server_training_guide.py --output docs/server_training.md
 - `experiments/adapter_factory.py`：从 SCI YAML 配置构造真实后端适配器。
 - `experiments/command_plan.py`：生成多 GPU 实验命令计划。
 - `experiments/env_check.py`：检查本地 Python 模块、命令和 GPU 环境。
+- `experiments/server_pipeline.py`：服务器端 dry-run、分阶段执行和 bash 脚本导出。

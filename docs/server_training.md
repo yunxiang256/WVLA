@@ -64,6 +64,14 @@ python scripts/export_sci_matrix.py --config configs/sci_route.yaml
 python scripts/export_sci_command_plan.py --config configs/sci_route.yaml --output outputs/sci_command_plan.md
 ```
 
+You can also inspect or export the full server pipeline before executing expensive stages:
+
+```bash
+python scripts/run_server_pipeline.py --dry-run
+python scripts/run_server_pipeline.py --dry-run --export-bash outputs/run_wvla_server_pipeline.sh
+python scripts/run_server_pipeline.py --execute --stage check_environment
+```
+
 ## 7. Generate and Filter Dream Data
 
 Start with the mock-compatible path, then switch adapters to IRASim/Cosmos once their checkpoints are configured.
