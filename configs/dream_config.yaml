@@ -1,0 +1,59 @@
+# Dream-training configuration for a Dyna-style VLA research prototype.
+
+seed: 7
+
+data:
+  action_dim: 2
+  synthetic_num_episodes: 4
+  synthetic_horizon: 10
+  real_demo_jsonl:
+  train_real_data: data/real_train.jsonl
+  test_data: data/test.jsonl
+
+dream_generation:
+  image_size: 32
+  table_bounds: [-2.0, 2.0, -2.0, 2.0]
+  world_model_step_scale: 0.4
+  rollout_horizon: 8
+  instruction_horizon: 6
+  top_k_failure_frames: 3
+  action_error_threshold: 0.15
+  mock_vla_bias: [2.0, 2.0]
+  consistency_threshold: 0.25
+  planner_gain: 0.25
+
+quality_filter:
+  input_jsonl:
+  simulate_gpt4v: true
+  mock_positive_probability: 0.95
+  mock_seed: 7
+  concurrency: 8
+  action_smoothness_threshold: 2.0
+  position_jump_threshold: 1.5
+  model_score_threshold: 0.5
+
+evaluation:
+  generated_jsonl:
+  reference_jsonl:
+  inverse_dynamics_ridge: 0.001
+  target_radius: 0.35
+  visual_high_threshold: 30.0
+  visual_suspicious_threshold: 18.0
+  dynamics_high_threshold: 0.25
+  dynamics_suspicious_threshold: 1.0
+
+training:
+  real_pretrain_epochs: 3
+  dream_finetune_epochs: 2
+  real_to_dream_mix_ratio: 0.5
+  learning_rate: 0.0001
+  batch_size: 16
+
+outputs:
+  output_dir: outputs
+  targeted_dreams: outputs/targeted_dreams.jsonl
+  instruction_dreams: outputs/instruction_dreams.jsonl
+  filtered_dreams: outputs/filtered_dreams.jsonl
+  fidelity_report_pdf: outputs/fidelity_report.pdf
+  fidelity_scores_json: outputs/fidelity_scores.json
+  training_metrics_json: outputs/training_metrics.json

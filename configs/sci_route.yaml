@@ -1,0 +1,53 @@
+# SCI route configuration for 2-3 RTX 4090 GPUs.
+
+hardware:
+  gpu_count: 3
+  policy_device: cuda:0
+  world_model_device: cuda:1
+  evaluation_device: cuda:2
+  precision: bf16
+  distributed_backend: torchrun
+
+policy:
+  primary_backend: openvla_oft
+  primary_model_path: checkpoints/openvla-oft
+  baseline_backend: openpi
+  baseline_model_path: checkpoints/openpi-pi0
+  fine_tuning:
+    method: lora
+    batch_size_per_gpu: 1
+    gradient_accumulation_steps: 16
+    learning_rate: 0.0001
+    epochs: 5
+    gradient_checkpointing: true
+
+world_model:
+  primary_backend: lightweight_latent_action_world_model
+  irasim_checkpoint: checkpoints/irasim
+  cosmos_model_path: nvidia/Cosmos-Predict2.5-2B
+  horizon: 16
+  dream_scales: [1, 2, 5]
+  action_conditioning: history_frames_plus_actions
+
+benchmarks:
+  primary: LIBERO
+  libero_suites:
+    - libero_goal
+    - libero_spatial
+    - libero_object
+    - libero_10
+  auxiliary: SIMPLER
+  eval_episodes_per_task: 50
+  seeds: [0, 1, 2]
+
+filtering:
+  rule_filter: true
+  inverse_dynamics_filter: true
+  vision_language_filter: true
+  openai_vision_model: gpt-5.5
+  simulate_openai: true
+
+outputs:
+  matrix_markdown: outputs/sci_experiment_matrix.md
+  paper_tables_dir: outputs/paper_tables
+  logs_dir: outputs/sci_logs

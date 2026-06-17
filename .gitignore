@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Local data and outputs
+data/
+outputs/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local logs and secrets
+*.log
+.env
+.env.*
+
+# Local learning notes
+.learnings/
