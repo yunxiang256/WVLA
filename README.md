@@ -88,6 +88,14 @@ python scripts/convert_demos.py --input data/libero_demos.npz --source npz --out
 python scripts/aggregate_results.py --input-dir outputs/sci_logs --output-json outputs/benchmark_summary.json --output-md outputs/benchmark_summary.md
 ```
 
+生成并查看服务器训练步骤：
+
+```bash
+python scripts/export_server_training_guide.py --output docs/server_training.md
+```
+
+服务器训练文档见 [docs/server_training.md](C:/Users/yunxiang/Desktop/WVLA0/docs/server_training.md)，OpenVLA-OFT 训练模板见 [configs/openvla_oft_train.yaml](C:/Users/yunxiang/Desktop/WVLA0/configs/openvla_oft_train.yaml)。
+
 新增的真实后端适配器：
 
 - `vla_policy/real_vla_adapters.py`：OpenVLA-OFT 与 OpenPI/π0 接入边界。

@@ -1,0 +1,47 @@
+# OpenVLA-OFT training template for WVLA dream augmentation.
+
+model:
+  name: openvla_oft
+  checkpoint_path: checkpoints/openvla-oft
+  precision: bf16
+  use_lora: true
+  lora_rank: 32
+  lora_alpha: 64
+  gradient_checkpointing: true
+
+data:
+  real_demo_jsonl: data/libero_demos.jsonl
+  targeted_dream_jsonl: outputs/targeted_dreams.jsonl
+  instruction_dream_jsonl: outputs/instruction_dreams.jsonl
+  filtered_dream_jsonl: outputs/filtered_dreams.jsonl
+  mix_ratio:
+    real: 1.0
+    dream: 0.5
+  image_size: 224
+  action_dim: 7
+
+training:
+  epochs: 5
+  batch_size_per_gpu: 1
+  gradient_accumulation_steps: 16
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  save_steps: 1000
+  eval_steps: 1000
+  output_dir: outputs/openvla_oft_dream
+
+evaluation:
+  benchmark: LIBERO
+  suites:
+    - libero_goal
+    - libero_spatial
+    - libero_object
+    - libero_10
+  episodes_per_task: 50
+  seeds: [0, 1, 2]
+
+hardware:
+  nproc_per_node: 3
+  cuda_visible_devices: "0,1,2"
